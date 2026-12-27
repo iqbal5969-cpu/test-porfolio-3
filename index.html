@@ -1111,6 +1111,111 @@
             transform: none;
         }
     }
+
+    .credential-link:hover {
+        color: #FFFFFF;
+        gap: 12px;
+    }
+
+    .credential-link span {
+        font-size: 16px;
+        transition: transform 0.25s ease;
+    }
+
+    .credential-link:hover span {
+        transform: translate(3px, -3px);
+    }
+
+    .capability-action {
+        margin-top: 26px;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .credential-link {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+
+        padding: 11px 19px;
+        border-radius: 9px;
+
+        background: linear-gradient(
+                135deg,
+                #2563EB,
+                #3B82F6
+        );
+
+        border: 1px solid rgba(147, 197, 253, 0.4);
+
+        color: #FFFFFF;
+        font-size: 13px;
+        font-weight: 650;
+        letter-spacing: 0.2px;
+
+        text-decoration: none;
+
+        box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+
+        transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease,
+                background 0.3s ease,
+                border-color 0.3s ease;
+
+        overflow: hidden;
+    }
+
+    /* Hover animation */
+    .credential-link:hover {
+        transform: translateY(-3px);
+
+        background: linear-gradient(
+                135deg,
+                #3B82F6,
+                #60A5FA
+        );
+
+        border-color: #93C5FD;
+
+        box-shadow:
+                0 8px 22px rgba(37, 99, 235, 0.4),
+                0 0 14px rgba(59, 130, 246, 0.2);
+    }
+
+    /* Click animation */
+    .credential-link:active {
+        transform: translateY(-1px) scale(0.97);
+    }
+
+    /* External link icon */
+    .credential-icon {
+        font-size: 15px;
+        transition: transform 0.3s ease;
+    }
+
+    .credential-link:hover .credential-icon {
+        transform: rotate(45deg);
+    }
+
+    /* Animated arrow */
+    .credential-arrow {
+        font-size: 16px;
+        transition: transform 0.3s ease;
+    }
+
+    .credential-link:hover .credential-arrow {
+        transform: translateX(5px);
+    }
+
+    /* Keyboard accessibility */
+    .credential-link:focus-visible {
+        outline: 3px solid #93C5FD;
+        outline-offset: 4px;
+    }
+
     </style>
 </head>
 <body>
@@ -1428,7 +1533,7 @@ height: 166.47px;border-radius: 15px">
                     <div class="cert-list">
 
                         <!-- ASPEN HYSYS -->
-                        <a href="https://www.credential.net/58534880-0655-4d68-b2ed-21ec2e42d3da#acc.WMucRA1b" target="_blank" rel="noopener noreferrer" class="cert-item active" data-cert="hysys">
+                        <a  target="_blank" rel="noopener noreferrer" class="cert-item active" data-cert="hysys">
 
                             <span class="check">✓</span>
 
@@ -1443,7 +1548,7 @@ height: 166.47px;border-radius: 15px">
 
 
                         <!-- MICROSOFT POWER BI -->
-                        <a href="https://learn.microsoft.com/en-us/users/iqbaldanialngah-7743/credentials/53c2a008646e6027?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="powerbi">
+                        <a  target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="powerbi">
 
                             <span class="check">✓</span>
 
@@ -1458,7 +1563,7 @@ height: 166.47px;border-radius: 15px">
 
 
                         <!-- AWS -->
-                        <a href="https://www.credly.com/badges/4eb0d5e0-dae2-40df-92b5-d33806c49ff8/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="aws">
+                        <a  target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="aws">
 
                             <span class="check">✓</span>
 
@@ -1473,7 +1578,7 @@ height: 166.47px;border-radius: 15px">
 
 
                         <!-- BOARD OF ENGINEERS MALAYSIA -->
-                        <a href="https://engineer.org.my/public/Engineers/Index/313584" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="bem">
+                        <a  target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="bem">
 
                             <span class="check">✓</span>
 
@@ -1488,7 +1593,7 @@ height: 166.47px;border-radius: 15px">
 
 
                         <!-- LEAN SIX SIGMA -->
-                        <a href="https://www.virtualbadge.io/certificate-validator?credential=dc3632f9-0ddc-4755-a874-1fb3f1e45e30" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="sixsigma">
+                        <a  target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="sixsigma">
 
                             <span class="check">✓</span>
 
@@ -1507,42 +1612,59 @@ height: 166.47px;border-radius: 15px">
 
                 <!-- RIGHT: DYNAMIC TECHNICAL CAPABILITIES -->
 
+
                 <article class="card dark-card">
 
                     <div class="label">Technical Capabilities</div>
 
                     <div id="capability-display" aria-live="polite">
+
                         <div class="capability-content">
-                            <div class="capability-tag">Process Engineering</div>
+
+                            <div class="capability-tag">Machine Learning &amp; Cloud</div>
 
                             <p class="capability-intro">
-                                Demonstrates proficiency in process simulation,
-                                modelling and engineering analysis through Aspen HYSYS.
+                                Combines machine learning concepts and cloud technologies
+                                to support data-driven engineering applications.
                             </p>
 
                             <div class="capability">
-                                <strong>Process Simulation</strong>
-                                <span>Aspen HYSYS · Steady-State Modelling · Process Flowsheet Development</span>
+                                <strong>Machine Learning</strong>
+                                <span>Model Development · Predictive Analytics · Model Evaluation</span>
                             </div>
 
                             <div class="capability">
-                                <strong>Process Engineering</strong>
-                                <span>Material &amp; Energy Balance · Thermodynamics · Equipment Sizing</span>
+                                <strong>Cloud Computing</strong>
+                                <span>AWS · Cloud-Based Applications · Data Infrastructure</span>
                             </div>
 
                             <div class="capability">
-                                <strong>Process Optimisation</strong>
-                                <span>Pinch Analysis · Exergy Analysis · Energy Efficiency</span>
+                                <strong>Programming &amp; Data</strong>
+                                <span>Python · Data Processing · Model Deployment</span>
                             </div>
 
                             <div class="capability">
                                 <strong>Engineering Applications</strong>
-                                <span>LNG Liquefaction · Natural Gas Processing · CO₂ Recovery</span>
+                                <span>Predictive Maintenance · Anomaly Detection · Equipment Performance Monitoring</span>
                             </div>
+
+                            <div class="capability-action">
+                                <a id="credential-button"
+                                   href="YOUR_AWS_CREDENTIAL_URL"
+                                   target="_blank"
+                                   rel="noopener noreferrer"
+                                   class="credential-link">
+                                    View Credential
+                                    <span aria-hidden="true">↗</span>
+                                </a>
+                            </div>
+
                         </div>
+
                     </div>
 
                 </article>
+
 
             </div>
         </div>
@@ -1602,6 +1724,19 @@ height: 166.47px;border-radius: 15px">
 </footer>
 <button class="back-top" aria-label="Back to top">↑</button>
 <script>
+    const credentialLinks = {
+
+        hysys: "https://www.credential.net/58534880-0655-4d68-b2ed-21ec2e42d3da#acc.WMucRA1b",
+
+        powerbi: "https://learn.microsoft.com/en-us/users/iqbaldanialngah-7743/credentials/53c2a008646e6027?ref=https%3A%2F%2Fwww.linkedin.com%2F",
+
+        aws: "https://www.credly.com/badges/4eb0d5e0-dae2-40df-92b5-d33806c49ff8/linked_in_profile",
+
+        bem: "https://engineer.org.my/public/Engineers/Index/313584",
+
+        sixsigma: "https://www.virtualbadge.io/certificate-validator?credential=dc3632f9-0ddc-4755-a874-1fb3f1e45e30"
+
+    };
     const menuButton = document.querySelector('.menu-toggle');
     const navLinks = document.querySelector('.nav-links');
     menuButton.addEventListener('click', () => {
@@ -1678,6 +1813,19 @@ height: 166.47px;border-radius: 15px">
                 <span>LNG Liquefaction · Natural Gas Processing · CO₂ Recovery</span>
             </div>
         </div>
+        <div class="capability-action" style="padding-bottom: 25px">
+    <a id="credential-button"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="credential-link">
+
+        <span class="credential-icon">↗</span>
+        <span>View Credential</span>
+        <span class="credential-arrow">→</span>
+
+    </a>
+</div>
     `,
 
         powerbi: `
@@ -1709,6 +1857,19 @@ height: 166.47px;border-radius: 15px">
                 <span>Production Monitoring · Maintenance Tracking · Operational Performance Analysis</span>
             </div>
         </div>
+        <div class="capability-action" style="padding-bottom: 25px">
+    <a id="credential-button"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="credential-link">
+
+        <span class="credential-icon">↗</span>
+        <span>View Credential</span>
+        <span class="credential-arrow">→</span>
+
+    </a>
+</div>
     `,
 
         aws: `
@@ -1740,6 +1901,19 @@ height: 166.47px;border-radius: 15px">
                 <span>Predictive Maintenance · Anomaly Detection · Equipment Performance Monitoring</span>
             </div>
         </div>
+        <div class="capability-action" style="padding-bottom: 25px">
+    <a id="credential-button"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="credential-link">
+
+        <span class="credential-icon">↗</span>
+        <span>View Credential</span>
+        <span class="credential-arrow">→</span>
+
+    </a>
+</div>
     `,
 
         bem: `
@@ -1771,6 +1945,19 @@ height: 166.47px;border-radius: 15px">
                 <span>Engineering Ethics · Continuous Learning · Professional Competency</span>
             </div>
         </div>
+        <div class="capability-action" style="padding-bottom: 25px">
+    <a id="credential-button"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="credential-link">
+
+        <span class="credential-icon">↗</span>
+        <span>View Credential</span>
+        <span class="credential-arrow">→</span>
+
+    </a>
+</div>
     `,
 
         sixsigma: `
@@ -1802,6 +1989,19 @@ height: 166.47px;border-radius: 15px">
                 <span>Data-Driven Decisions · Corrective Actions · Performance Improvement</span>
             </div>
         </div>
+        <div class="capability-action" style="padding-bottom: 25px">
+    <a id="credential-button"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="credential-link">
+
+        <span class="credential-icon">↗</span>
+        <span>View Credential</span>
+        <span class="credential-arrow">→</span>
+
+    </a>
+</div>
     `
 
     };
@@ -1814,6 +2014,7 @@ height: 166.47px;border-radius: 15px">
 
     function showCapability(cert) {
 
+        // Update active certification
         certItems.forEach(item => {
             item.classList.toggle(
                 'active',
@@ -1821,7 +2022,23 @@ height: 166.47px;border-radius: 15px">
             );
         });
 
+        // Update capability content
         capabilityDisplay.innerHTML = certificationData[cert];
+
+        // Update credential button URL
+        const credentialButton = document.getElementById('credential-button');
+
+        if (credentialButton && credentialLinks[cert]) {
+
+            credentialButton.href = credentialLinks[cert];
+
+            credentialButton.style.display = 'inline-flex';
+
+        } else if (credentialButton) {
+
+            credentialButton.style.display = 'none';
+
+        }
 
     }
 
