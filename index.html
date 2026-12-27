@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="Professional engineering portfolio of Iqbal Danial Ngah — Chemical Engineer and Application Engineer.">
+    <title>Iqbal Danial Ngah | Engineering Portfolio</title>
+    <style>:root {
+        --paper: #F8FAFC;
+        --navy: #0F172A;
+        --navy-light: #172B4D;
+        --blue: #2563EB;
+        --blue-light: #EFF6FF;
+        --ink: #17243A;
+        --muted: #64748B;
+        --line: #E2E8F0;
+        --white: #FFFFFF;
+
+        --radius: 20px;
+        --shadow: 0 12px 35px rgba(15, 23, 42, .06);
+
+        --container: 1160px;
+        --header-height: 76px;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 95px;
+    }
+
+    body {
+        background: var(--paper);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui,
+        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.65;
+        overflow-x: hidden;
+    }
+
+    img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+    }
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    button {
+        font: inherit;
+    }
+
+    .container {
+        width: min(var(--container), calc(100% - 48px));
+        margin-inline: auto;
+    }
+
+    section {
+        padding: 88px 0;
+    }
+
+    /* =========================================
+       2. NAVIGATION
+    ========================================= */
+
+    .topbar {
+        position: fixed;
+        z-index: 1000;
+        inset: 0 0 auto;
+
+        background: rgba(15, 23, 42, .96);
+        backdrop-filter: blur(14px);
+
+        border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .nav {
+        height: var(--header-height);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .brand {
+        color: white;
+        font-weight: 800;
+        letter-spacing: .07em;
+        font-size: .9rem;
+        white-space: nowrap;
+    }
+
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(12px, 2vw, 24px);
+
+        color: #CBD5E1;
+        font-size: .82rem;
+    }
+
+    .nav-links a {
+        transition: color .2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: white;
+    }
+
+    .nav-cta {
+        background: var(--blue);
+        color: white;
+        padding: 10px 17px;
+        border-radius: 999px;
+        font-weight: 700;
+    }
+
+    .menu-toggle {
+        display: none;
+        background: none;
+        border: 0;
+        color: white;
+        font-size: 1.6rem;
+        cursor: pointer;
+    }
+
+    /* =========================================
+       3. HERO SECTION
+    ========================================= */
+
+    .hero {
+        background: var(--navy);
+        color: white;
+        padding: 155px 0 90px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hero::after {
+        content: "";
+        position: absolute;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        right: -140px;
+        top: 20px;
+
+        background: radial-gradient(
+                circle,
+                rgba(37,99,235,.25),
+                transparent 70%
+        );
+
+        pointer-events: none;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr);
+        align-items: center;
+        gap: 55px;
+
+        position: relative;
+        z-index: 1;
+    }
+
+    .eyebrow {
+        color: #93C5FD;
+        text-transform: uppercase;
+        letter-spacing: .16em;
+        font-weight: 800;
+        font-size: .72rem;
+    }
+
+    h1 {
+        font-size: clamp(2.8rem, 6vw, 5.2rem);
+        line-height: 1.04;
+        letter-spacing: -.055em;
+        margin: 16px 0;
+    }
+
+    .hero h2 {
+        font-size: clamp(.8rem, 1.5vw, 1rem);
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        color: #CBD5E1;
+        margin: 18px 0;
+    }
+
+    .hero-copy {
+        color: #CBD5E1;
+        max-width: 650px;
+        font-size: 1.02rem;
+    }
+
+    .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 25px 0 30px;
+    }
+
+    .tag {
+        border: 1px solid rgba(148,163,184,.35);
+        border-radius: 999px;
+        padding: 7px 12px;
+        color: #E2E8F0;
+        font-size: .78rem;
+    }
+
+    .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn {
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 12px 20px;
+        border-radius: 999px;
+
+        font-weight: 750;
+        font-size: .88rem;
+
+        transition: transform .2s, background .2s;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+    }
+
+    .btn-primary {
+        background: var(--blue);
+        color: white;
+    }
+
+    .btn-outline {
+        border: 1px solid #64748B;
+        color: white;
+    }
+
+    .photo-frame {
+        width: 100%;
+        max-width: 340px;
+        margin-left: auto;
+
+        border: 1px solid rgba(148,163,184,.45);
+        border-radius: 28px;
+        padding: 12px;
+
+        background: rgba(255,255,255,.04);
+    }
+
+    .photo-slot {
+        aspect-ratio: 4 / 5;
+        min-height: 0;
+
+        border-radius: 19px;
+        overflow: hidden;
+
+        background: #172B4D;
+        display: grid;
+        place-items: center;
+        padding: 0;
+    }
+
+    .photo-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    /* =========================================
+       4. SECTION HEADINGS
+    ========================================= */
+
+    .section-head {
+        margin-bottom: 35px;
+    }
+
+    .kicker {
+        color: var(--blue);
+        font-size: .72rem;
+        font-weight: 850;
+        letter-spacing: .15em;
+        text-transform: uppercase;
+    }
+
+    .section-title {
+        font-size: clamp(1.85rem, 4vw, 2.8rem);
+        letter-spacing: -.04em;
+        line-height: 1.15;
+        margin: 9px 0 12px;
+        color: var(--navy);
+    }
+
+    .section-intro {
+        color: var(--muted);
+        max-width: 700px;
+    }
+
+    /* =========================================
+       5. GRID & CARDS
+    ========================================= */
+
+    .grid {
+        display: grid;
+        gap: 22px;
+    }
+
+    .profile-grid {
+        grid-template-columns: .8fr 1.2fr;
+    }
+
+    .education-grid {
+        grid-template-columns: 1.4fr .8fr;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1.35fr .65fr;
+    }
+
+    .three-col {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cert-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .leadership-grid {
+        grid-template-columns: 1.2fr .8fr;
+    }
+
+    .card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--shadow);
+
+        min-width: 0;
+    }
+
+    .card h3 {
+        color: var(--navy);
+        margin: 0 0 10px;
+        font-size: 1.12rem;
+    }
+
+    .card p {
+        color: var(--muted);
+        margin: 0;
+    }
+
+    .label {
+        font-size: .7rem;
+        color: var(--blue);
+        font-weight: 850;
+        letter-spacing: .13em;
+        text-transform: uppercase;
+        margin-bottom: 14px;
+    }
+
+    .dark-card {
+        background: var(--navy);
+        color: white;
+        border-color: var(--navy);
+    }
+
+    .dark-card h3,
+    .dark-card strong {
+        color: white;
+    }
+
+    .dark-card p {
+        color: #CBD5E1;
+    }
+
+    .dark-card .label {
+        color: #93C5FD;
+    }
+
+    /* =========================================
+       6. PROFILE & EDUCATION
+    ========================================= */
+
+    .profile-card .subsection {
+        margin-top: 26px;
+    }
+
+    .profile-card .subsection:first-child {
+        margin-top: 0;
+    }
+
+    .education-header {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 15px;
+    }
+
+    .education-header .uni-logo {
+        width: min(220px, 100%) !important;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .meta {
+        font-size: .86rem;
+        color: var(--muted);
+        margin-top: 6px;
+    }
+
+    .education-item {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .education-item:last-child {
+        border: 0;
+    }
+
+    .date {
+        color: var(--blue);
+        font-weight: 750;
+        font-size: .82rem;
+    }
+
+    .study-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 25px;
+    }
+
+    /* =========================================
+       7. EXPERIENCE
+    ========================================= */
+
+    .experience-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        margin-top: 18px;
+    }
+
+    .company-logo {
+        width: 70px;
+        height: 70px;
+        flex: 0 0 70px;
+
+        display: grid;
+        place-items: center;
+
+        background: #F2F2F2;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px;
+    }
+
+    .company-logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .experience-content {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .experience-content h3 {
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+
+    ul.clean {
+        padding-left: 19px;
+        margin: 12px 0 0;
+        color: var(--muted);
+    }
+
+    ul.clean li {
+        padding: 5px 0;
+    }
+
+    .highlight-list {
+        display: grid;
+        gap: 22px;
+    }
+
+    .highlight strong {
+        display: block;
+        font-size: clamp(1.7rem, 3vw, 2rem);
+        line-height: 1.2;
+    }
+
+    .highlight span {
+        font-size: .82rem;
+        color: #CBD5E1;
+    }
+
+    /* =========================================
+       8. IMAGE CONTAINERS
+    ========================================= */
+
+    .image-slot {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+
+        border: 1px dashed #94A3B8;
+        background: #F1F5F9;
+        border-radius: 16px;
+
+        display: grid;
+        place-items: center;
+
+        text-align: center;
+        color: var(--muted);
+        overflow: hidden;
+        padding: 0;
+    }
+
+    .image-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .skill-card {
+        min-height: 230px;
+    }
+
+    .skill-card .image-slot {
+        margin-top: 20px;
+    }
+
+    .project-card {
+        display: flex;
+        flex-direction: column;
+        padding: 17px;
+        min-width: 0;
+    }
+
+    .project-card .image-slot {
+        aspect-ratio: 16 / 10;
+        margin-bottom: 20px;
+        background: var(--navy);
+        border: 0;
+    }
+
+    .project-card h3 {
+        font-size: 1.05rem;
+    }
+
+    .project-card .date {
+        margin: 8px 0 12px;
+    }
+
+    .project-card p {
+        font-size: .9rem;
+    }
+
+    /* =========================================
+       9. CERTIFICATIONS
+    ========================================= */
+
+    .cert-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .cert-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+
+        padding: 15px;
+
+        background: #F8FAFC;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+
+        color: var(--navy);
+        transition: all .25s ease;
+
+        min-width: 0;
+    }
+
+    .cert-item .check {
+        width: 26px;
+        height: 26px;
+        flex: 0 0 26px;
+
+        display: grid;
+        place-items: center;
+
+        background: #DBEAFE;
+        color: var(--blue);
+        border-radius: 50%;
+        font-weight: 800;
+    }
+
+    .cert-logo {
+        width: 48px;
+        height: 48px;
+        flex: 0 0 48px;
+
+        display: grid;
+        place-items: center;
+    }
+
+    .cert-logo img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto !important;
+        height: auto !important;
+        object-fit: contain;
+    }
+
+    .cert-item strong {
+        flex: 1;
+        min-width: 0;
+        font-size: .85rem;
+        line-height: 1.5;
+    }
+
+    .cert-arrow {
+        color: #94A3B8;
+        opacity: 0;
+        transition: .25s;
+    }
+
+    .cert-item:hover,
+    .cert-item.active {
+        background: var(--blue-light);
+        border-color: var(--blue);
+        transform: translateX(4px);
+    }
+
+    .cert-item:hover .check,
+    .cert-item.active .check {
+        background: var(--blue);
+        color: white;
+    }
+
+    .cert-item:hover .cert-arrow,
+    .cert-item.active .cert-arrow {
+        opacity: 1;
+        color: var(--blue);
+    }
+
+    .cert-item:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 3px;
+    }
+
+    .capability-content {
+        animation: fadeIn .35s ease;
+    }
+
+    .capability-tag {
+        display: inline-block;
+        font-size: .65rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #93C5FD;
+        background: #1E293B;
+        padding: 7px 11px;
+        border-radius: 5px;
+        margin-bottom: 12px;
+    }
+
+    .capability-intro {
+        font-size: .84rem;
+        color: #94A3B8;
+        margin-bottom: 12px;
+    }
+
+    .capability {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        padding: 17px 0;
+        border-bottom: 1px solid #334155;
+    }
+
+    .capability:last-child {
+        border: 0;
+    }
+
+    .capability strong {
+        font-size: .95rem;
+        color: white;
+    }
+
+    .capability span {
+        font-size: .82rem;
+        color: #94A3B8;
+        line-height: 1.7;
+    }
+
+    /* =========================================
+       10. LEADERSHIP & CONTACT
+    ========================================= */
+
+    .activity {
+        padding: 19px 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .activity:last-child {
+        border: 0;
+    }
+
+    .contact-card {
+        background: var(--navy);
+        color: white;
+    }
+
+    .contact-card h3 {
+        color: white;
+        font-size: 1.6rem;
+        margin: 10px 0 24px;
+    }
+
+    .contact-row {
+        margin: 17px 0;
+    }
+
+    .contact-row small {
+        display: block;
+        color: #93C5FD;
+        font-weight: 800;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        font-size: .68rem;
+    }
+
+    .contact-row a {
+        color: #E2E8F0;
+        overflow-wrap: anywhere;
+    }
+
+    .contact-photo {
+        margin-top: 26px;
+        aspect-ratio: 1 / 1;
+        max-width: 190px;
+        margin-inline: auto;
+        border: 0;
+    }
+
+    /* =========================================
+       11. FOOTER & BACK TO TOP
+    ========================================= */
+
+    footer {
+        background: var(--navy);
+        color: #94A3B8;
+        padding: 24px 0;
+        font-size: .8rem;
+    }
+
+    .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .back-top {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+
+        width: 46px;
+        height: 46px;
+
+        border: 0;
+        border-radius: 50%;
+        background: var(--blue);
+        color: white;
+
+        cursor: pointer;
+        box-shadow: var(--shadow);
+
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(10px);
+
+        transition: .25s;
+        z-index: 900;
+    }
+
+    .back-top.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    /* =========================================
+       12. ANIMATIONS
+    ========================================= */
+
+    .reveal {
+        opacity: 0;
+        transform: translateY(22px);
+        transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(8px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* =========================================
+       13. LAPTOP & TABLET
+    ========================================= */
+
+    @media (max-width: 1050px) {
+
+        .nav-links {
+            gap: 12px;
+            font-size: .75rem;
+        }
+
+        .hero-grid {
+            gap: 30px;
+        }
+
+        .profile-grid,
+        .education-grid,
+        .experience-grid,
+        .leadership-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .three-col {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    /* =========================================
+       14. TABLET
+    ========================================= */
+
+    @media (max-width: 850px) {
+
+        :root {
+            --header-height: 68px;
+        }
+
+        .menu-toggle {
+            display: block;
+        }
+
+        .nav-links {
+            display: none;
+
+            position: absolute;
+            top: var(--header-height);
+            left: 0;
+            right: 0;
+
+            background: var(--navy);
+            padding: 18px 25px 25px;
+
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+
+            border-top: 1px solid rgba(255,255,255,.1);
+            box-shadow: 0 15px 25px rgba(0,0,0,.15);
+        }
+
+        .nav-links.open {
+            display: flex;
+        }
+
+        .nav-links a {
+            padding: 10px 0;
+            font-size: .9rem;
+        }
+
+        .nav-cta {
+            text-align: center;
+        }
+
+        .hero-grid {
+            grid-template-columns: 1.2fr .8fr;
+        }
+
+        .profile-grid,
+        .education-grid,
+        .experience-grid,
+        .leadership-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .cert-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    /* =========================================
+       15. MOBILE
+    ========================================= */
+
+    @media (max-width: 600px) {
+
+        .container {
+            width: calc(100% - 32px);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        .hero {
+            padding: 110px 0 55px;
+        }
+
+        .hero-grid {
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+
+        h1 {
+            font-size: clamp(2.7rem, 12vw, 4rem);
+        }
+
+        .hero h2 {
+            font-size: .78rem;
+            line-height: 1.7;
+        }
+
+        .hero-copy {
+            font-size: .94rem;
+        }
+
+        .photo-frame {
+            max-width: 240px;
+            margin: 0 auto;
+        }
+
+        .photo-slot {
+            aspect-ratio: 4 / 5;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 13px;
+        }
+
+        .three-col {
+            grid-template-columns: 1fr;
+        }
+
+        .cert-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .card {
+            padding: 21px;
+            border-radius: 17px;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+        }
+
+        .experience-item {
+            gap: 12px;
+        }
+
+        .company-logo {
+            width: 55px;
+            height: 55px;
+            flex-basis: 55px;
+        }
+
+        .experience-content h3 {
+            font-size: .95rem;
+            overflow-wrap: anywhere;
+        }
+
+        .cert-item {
+            padding: 12px;
+            gap: 10px;
+        }
+
+        .cert-item strong {
+            font-size: .78rem;
+        }
+
+        .cert-arrow {
+            opacity: 1;
+        }
+
+        .cert-item:hover {
+            transform: none;
+        }
+
+        .stat-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .footer-inner {
+            flex-direction: column;
+        }
+
+        .contact-photo {
+            max-width: 160px;
+        }
+
+        .back-top {
+            right: 15px;
+            bottom: 15px;
+        }
+    }
+
+    /* =========================================
+       16. SMALL MOBILE
+    ========================================= */
+
+    @media (max-width: 380px) {
+
+        .container {
+            width: calc(100% - 24px);
+        }
+
+        .brand {
+            font-size: .75rem;
+        }
+
+        .card {
+            padding: 17px;
+        }
+
+        .company-logo {
+            width: 46px;
+            height: 46px;
+            flex-basis: 46px;
+        }
+
+        .cert-logo {
+            width: 38px;
+            height: 38px;
+            flex-basis: 38px;
+        }
+
+        .cert-item strong {
+            font-size: .74rem;
+        }
+    }
+
+    /* =========================================
+       17. ACCESSIBILITY
+    ========================================= */
+
+    @media (prefers-reduced-motion: reduce) {
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+            transition: none !important;
+        }
+
+        .reveal {
+            opacity: 1;
+            transform: none;
+        }
+    }
+    </style>
+</head>
+<body>
+<header class="topbar">
+    <div class="container nav">
+        <a class="brand" href="#home">IQBAL DANIAL NGAH</a>
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <nav class="nav-links" aria-label="Main navigation">
+            <a href="#profile">Profile</a><a href="#education">Education</a><a href="#experience">Experience</a>
+            <a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#leadership">Leadership</a>
+            <a class="nav-cta" href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div>
+                <div class="eyebrow">Professional Engineering Portfolio</div>
+                <h1>Iqbal Danial<br>Ngah</h1>
+                <h2>Chemical Engineer&nbsp; | &nbsp;Application Engineer</h2>
+                <p class="hero-copy">Process safety, Fire &amp; Gas systems and engineering solutions. A Chemical
+                    Engineering graduate from Universiti Teknologi PETRONAS with experience in industrial gas detection,
+                    process safety, technical proposals and data-driven improvement.</p>
+                <div class="hero-tags"><span class="tag">Process Safety</span><span
+                        class="tag">Fire &amp; Gas Systems</span><span class="tag">Engineering Solutions</span></div>
+                <div class="actions"><a class="btn btn-primary" href="#experience">Explore My Experience</a><a
+                        class="btn btn-outline" href="#contact">Get in Touch</a></div>
+            </div>
+            <div class="photo-frame">
+                <div class="photo-slot">
+                 <img src="source/ProfilePhoto.png" style="width:100%; border-radius: 15px">
+                    <!-- IMAGE PLACEHOLDER: replace this block with <img src="images/profile.jpg" alt="Iqbal Danial Ngah"> -->
+<!--                    <div class="placeholder">YOUR PHOTO<br><small>Insert headshot</small></div>-->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="profile">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="kicker">01 / Overview</div>
+                <h2 class="section-title">Profile &amp; Professional Foundation</h2>
+                <p class="section-intro">A foundation in chemical engineering, strengthened by practical exposure to
+                    process safety, industrial gas detection and engineering project support.</p></div>
+            <div class="grid profile-grid">
+                <article class="card profile-card reveal visible">
+                    <div class="subsection">
+                        <div class="label">Profile</div>
+                        <p>Chemical Engineering graduate from Universiti Teknologi PETRONAS, with experience in process
+                            safety, gas detection solutions, technical proposals and data-driven improvement.</p>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="label" style="margin-bottom: 0px;">Education</div>
+
+                        <div class="education-header">
+                            <img src="source/images.jpg" alt="Universiti Teknologi PETRONAS Logo" class="uni-logo" style="width: 50%">
+
+                            <div class="education-details">
+                                <h3>B.Eng. (Hons.) Chemical Engineering</h3>
+                                <p>Major: Process Systems Engineering</p>
+                                <div class="meta">Universiti Teknologi PETRONAS | 2021–2025</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="subsection">
+                        <div class="label">Academic Highlights</div>
+                        <p><strong>Second Class Upper</strong> · Dean’s List (2021, 2023)</p>
+                    </div>
+                </article>
+                <article class="card reveal visible">
+
+                    <div class="label">Professional Experience</div>
+
+                    <!-- RIKEN KEIKI -->
+                    <div class="experience-item">
+                        <div class="company-logo">
+                            <img src="source/RikenKeiki.png" alt="Riken Keiki Logo">
+                        </div>
+
+                        <div class="experience-content">
+                            <h3>RIKEN KEIKI | APR 2026–PRESENT</h3>
+                            <p>Application Engineer — supports industrial gas detection and Fire &amp; Gas solutions for oil,
+                                gas and petrochemical clients. Involved in technical consultations, proposals, engineering
+                                drawings and project coordination.</p>
+                        </div>
+                    </div>
+
+                    <div class="divider" style="height:1px;background:var(--line);margin:22px 0"></div>
+
+                    <!-- PETRONAS -->
+                    <div class="label">Process Safety Internship</div>
+
+                    <div class="experience-item">
+                        <div class="company-logo">
+                            <img src="source/petronas_1.png" alt="PETRONAS Logo">
+                        </div>
+
+                        <div class="experience-content">
+                            <h3>PETRONAS Chemicals Olefins Glycol Derivatives | JAN–AUG 2024</h3>
+                            <p>Contributed to HAZOP studies, Management of Change reviews, process safety reporting and digital
+                                workflow improvements using Power BI and Microsoft Power Platform.</p>
+                        </div>
+                    </div>
+
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="kicker">02 / Academic Background</div>
+                <h2 class="section-title">Education &amp; Academic Foundation</h2></div>
+            <div class="grid education-grid">
+                <article class="card reveal">
+                    <div class="label">Bachelor's Degree</div>
+                    <div class="education-item"><h3>Bachelor of Chemical Engineering (Hons)</h3>
+                        <p>Major in Process Systems Engineering | Universiti Teknologi PETRONAS</p>
+                        <div class="date">September 2021 – August 2025</div>
+                        <div class="meta">Second Class Upper · Dean’s List (September 2021,
+                            May 2023)
+                        </div>
+                    </div>
+                    <div class="education-item">
+                        <div class="label">Pre-University</div>
+                        <h3>Foundation in Engineering</h3>
+                        <p>Kolej MARA Kuala Nerang | July 2020 – May 2021</p>
+                        <div class="meta">IPMa Excellence Student Programme Recipient · Dean’s List
+                        </div>
+                    </div>
+                </article>
+                <aside class="card dark-card study-panel reveal">
+                    <div>
+                        <div class="label">Study Focus</div>
+                        <h3 style="font-size:1.55rem">Process Systems Engineering</h3>
+                        <p>Process simulation · Process optimisation · Engineering analysis</p></div>
+                    <div class="image-slot"
+                         style="background:#172B4D;color:#CBD5E1;border-color:#64748B;min-height:170px">
+                        <img src="source/43370_S.JPG">
+                        <!-- IMAGE PLACEHOLDER: replace with <img src="images/university.jpg" alt="University campus"> -->
+<!--                        <div class="placeholder">UNIVERSITY / CAMPUS PHOTO</div>-->
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="kicker">03 / Industry Experience</div>
+                <h2 class="section-title">Professional Experience | Riken Keiki</h2>
+                <p class="section-intro">Industrial gas detection and safety instrumentation, supporting process safety
+                    through gas monitoring, leak detection and hazard prevention.</p></div>
+            <div class="grid experience-grid">
+                <article class="card reveal">
+                    <div class="label">Application Engineer | April 2026 – Present</div>
+                    <h3>RIKEN KEIKI</h3>
+                    <p>Industrial gas detection and safety instrumentation, supporting process safety through gas
+                        monitoring, leak detection and hazard prevention.</p>
+                    <div class="label" style="margin-top:24px">Key Responsibilities</div>
+                    <ul class="clean">
+                        <li>Provide technical consultations on Fire &amp; Gas detection solutions for oil, gas and
+                            petrochemical clients.
+                        </li>
+                        <li>Apply knowledge of SIL, IECEx and ATEX requirements to support compliant engineering
+                            solutions.
+                        </li>
+                        <li>Prepare technical proposals, engineering drawings and commercial submissions.</li>
+                        <li>Coordinate customer requirements, stakeholder engagement and project delivery.</li>
+                    </ul>
+                </article>
+                <aside class="card dark-card reveal">
+                    <div class="label">Selected Achievements</div>
+                    <div class="highlight-list">
+                        <div class="highlight"><strong>RM70,000+</strong><span>Gas detection installation project secured at a PETRON facility.</span>
+                        </div>
+                        <div class="image-slot"
+                             style="margin-top:24px;background:#172B4D;color:#CBD5E1;border-color:#64748B;min-height:125px">
+                            <img src="source/Petron_2.jpeg" style="width:100%; border-radius: 15px">
+                            <!-- IMAGE PLACEHOLDER: replace with <img src="images/riken-project.jpg" alt="Gas detection project"> -->
+                            <!--                        <div class="placeholder">ADD PROJECT / SITE PHOTO</div>-->
+                        </div>
+                        <div class="highlight"><strong>RM100,000+</strong><span>Revenue generated through gas detector supply contracts for a PETRONAS plant.</span>
+                        </div>
+                    </div>
+                    <div class="image-slot"
+                         style="margin-top:24px;background:#172B4D;color:#CBD5E1;border-color:#64748B;min-height:125px">
+                        <img src="source/MISC_1.jpeg" style="width:100%; border-radius: 15px">
+                        <!-- IMAGE PLACEHOLDER: replace with <img src="images/riken-project.jpg" alt="Gas detection project"> -->
+<!--                        <div class="placeholder">ADD PROJECT / SITE PHOTO</div>-->
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <section id="internship">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="kicker">04 / Early Career Experience</div>
+                <h2 class="section-title">Professional Experience | Process Safety</h2></div>
+            <article class="card reveal"
+                     style="margin-bottom:22px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center">
+                <div><h3>PETRONAS Chemicals Olefins Glycol Derivatives (OGD)</h3>
+                    <div class="date">Process Safety Intern | January 2024 – August 2024</div>
+                </div>
+                <span class="tag" style="background:var(--soft-blue);color:var(--blue);border-color:#BFDBFE">8-Month Internship</span>
+                <div class="image-slot">
+                    <img src="source/Intern_1.jpeg" style="width:50%; border-radius: 15px">
+                    <!-- IMAGE PLACEHOLDER: <img src="images/power-platform.jpg" alt="Power Platform workflow"> -->
+<!--                    <div class="placeholder">INTERNSHIP / WORKFLOW PHOTO</div>-->
+                </div>
+            </article>
+            <div class="grid three-col">
+                <article class="card skill-card reveal">
+                    <div class="label">Process Safety</div>
+                    <ul class="clean">
+                        <li>Supported HAZOP studies for Butanol, Ethanolamine and Olefins plants.</li>
+                        <li>Assisted weekly Management of Change reviews and safety documentation.</li>
+                        <li>Participated in cross-site process safety discussions.</li>
+                    </ul>
+                    <div class="image-slot">
+                        <img src="source/Hazop_1.jpeg" style="width:100%; border-radius: 15px">
+                        <!-- IMAGE PLACEHOLDER: <img src="images/power-platform.jpg" alt="Power Platform workflow"> -->
+                        <!--                    <div class="placeholder">INTERNSHIP / WORKFLOW PHOTO</div>-->
+                    </div>
+                </article>
+                <article class="card skill-card reveal">
+                    <div class="label">Power BI &amp; Analytics</div>
+                    <ul class="clean">
+                        <li>Built and maintained dashboards for loss of primary containment and unsafe process safety
+                            observations.
+                        </li>
+                        <li>Improved reporting visibility to support proactive risk management.</li>
+                    </ul>
+
+                </article>
+                <article class="card skill-card reveal">
+                    <div class="label">Microsoft Power Platform</div>
+                    <ul class="clean">
+                        <li>Developed a digital safety inspection deferral workflow using Power Apps, Power Automate and
+                            Dataverse.
+                        </li>
+                        <li>Supported more efficient approvals and data handling.</li>
+                    </ul>
+
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="kicker">05 / Selected Work</div>
+                <h2 class="section-title">Selected Engineering Projects</h2>
+                <p class="section-intro">Academic and team projects demonstrating process engineering, technical
+                    analysis and project coordination.</p></div>
+            <div class="grid three-col">
+                <article class="card project-card reveal">
+                    <div class="image-slot">
+                        <img src="source/FYP_1.jpg" style="width:75%; border-radius: 15px">
+                        <!-- IMAGE PLACEHOLDER: <img src="images/lng-project.jpg" alt="LNG liquefaction project"> -->
+<!--                        <div class="placeholder">INSERT PROJECT IMAGE</div>-->
+                    </div>
+                    <h3>LNG Liquefaction &amp; CO₂ Integration</h3>
+                    <div class="date">Final Year Project | 2024–2025</div>
+                    <p>Explored LNG liquefaction with Nitrogen Rejection Unit (NRU) and CO₂ liquefaction integration.
+                        Applied pinch and exergy analysis to assess cold energy recovery and process efficiency.</p>
+                </article>
+                <article class="card project-card reveal">
+                    <div class="image-slot">
+                        <img src="source/PDP_1.jpeg" style="width:75%; border-radius: 15px">
+                        <!-- IMAGE PLACEHOLDER: <img src="images/pyrolysis-project.jpg" alt="Waste lube oil project"> -->
+<!--                        <div class="placeholder">INSERT PROJECT IMAGE</div>-->
+                    </div>
+                    <h3>Waste Lube Oil to Pyrolysis Oil</h3>
+                    <div class="date">Plant Development Project | 2025</div>
+                    <p>Developed a plant concept involving cost analysis, heat integration, HAZOP safety evaluation and
+                        Aspen HYSYS process simulation.</p></article>
+                <article class="card project-card reveal">
+<!--                    <div class="image-slot">-->
+<!--                        &lt;!&ndash; IMAGE PLACEHOLDER: <img src="images/headwater-project.jpg" alt="Headwater alarm system"> &ndash;&gt;-->
+<!--                        <div class="placeholder">INSERT PROJECT IMAGE</div>-->
+<!--                    </div>-->
+                    <h3>Headwater Alarm System</h3>
+                    <div class="date">Engineering Team Project | 2023</div>
+                    <p>Served as project treasurer, managing expenses, supporting cost efficiency and preparing
+                        financial reports.</p></article>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="kicker">06 / Capabilities</div>
+                <h2 class="section-title">Certifications &amp; Technical Skills</h2></div>
+            <div class="cert-grid">
+
+                <!-- LEFT: CERTIFICATIONS -->
+
+                <article class="card">
+                    <div class="label">Certifications &amp; Professional Recognition</div>
+
+                    <div class="cert-list">
+
+                        <!-- ASPEN HYSYS -->
+                        <a href="https://www.credential.net/58534880-0655-4d68-b2ed-21ec2e42d3da#acc.WMucRA1b" target="_blank" rel="noopener noreferrer" class="cert-item active" data-cert="hysys">
+
+                            <span class="check">✓</span>
+
+                            <div class="cert-logo">
+                                <img src="source/AspenTech.svg" alt="Aspen HYSYS Logo" style="height:50px;width:50px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="logo-placeholder" style="display:none;">ASPEN</span>
+                            </div>
+
+                            <strong>Aspen HYSYS Certified Expert User</strong>
+                            <span class="cert-arrow">↗</span>
+                        </a>
+
+
+                        <!-- MICROSOFT POWER BI -->
+                        <a href="https://learn.microsoft.com/en-us/users/iqbaldanialngah-7743/credentials/53c2a008646e6027?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="powerbi">
+
+                            <span class="check">✓</span>
+
+                            <div class="cert-logo">
+                                <img src="source/Picture5.svg" alt="Microsoft Power BI Logo" style="height:50px;width:50px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="logo-placeholder" style="display:none;">PBI</span>
+                            </div>
+
+                            <strong>Microsoft Certified: Power BI Data Analyst Associate</strong>
+                            <span class="cert-arrow">↗</span>
+                        </a>
+
+
+                        <!-- AWS -->
+                        <a href="https://www.credly.com/badges/4eb0d5e0-dae2-40df-92b5-d33806c49ff8/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="aws">
+
+                            <span class="check">✓</span>
+
+                            <div class="cert-logo">
+                                <img src="source/AWS.svg" alt="AWS Logo" style="width:50px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="logo-placeholder" style="display:none;">AWS</span>
+                            </div>
+
+                            <strong>AWS Certified Machine Learning Engineer – Associate</strong>
+                            <span class="cert-arrow">↗</span>
+                        </a>
+
+
+                        <!-- BOARD OF ENGINEERS MALAYSIA -->
+                        <a href="https://engineer.org.my/public/Engineers/Index/313584" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="bem">
+
+                            <span class="check">✓</span>
+
+                            <div class="cert-logo">
+                                <img src="source/Picture9.png" style="width:50px;" alt="Board of Engineers Malaysia Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="logo-placeholder" style="display:none;">BEM</span>
+                            </div>
+
+                            <strong>Graduate Engineer – Board of Engineers Malaysia</strong>
+                            <span class="cert-arrow">↗</span>
+                        </a>
+
+
+                        <!-- LEAN SIX SIGMA -->
+                        <a href="https://www.virtualbadge.io/certificate-validator?credential=dc3632f9-0ddc-4755-a874-1fb3f1e45e30" target="_blank" rel="noopener noreferrer" class="cert-item" data-cert="sixsigma">
+
+                            <span class="check">✓</span>
+
+                            <div class="cert-logo">
+                                <img src="source/SixSigma.png" style="width:50px;" alt="Lean Six Sigma Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                                <span class="logo-placeholder" style="display:none;">LSS</span>
+                            </div>
+
+                            <strong>Lean Six Sigma Green Belt, Yellow Belt &amp; White Belt</strong>
+                            <span class="cert-arrow">↗</span>
+                        </a>
+
+                    </div>
+                </article>
+
+
+                <!-- RIGHT: DYNAMIC TECHNICAL CAPABILITIES -->
+
+                <article class="card dark-card">
+
+                    <div class="label">Technical Capabilities</div>
+
+                    <div id="capability-display" aria-live="polite">
+                        <div class="capability-content">
+                            <div class="capability-tag">Process Engineering</div>
+
+                            <p class="capability-intro">
+                                Demonstrates proficiency in process simulation,
+                                modelling and engineering analysis through Aspen HYSYS.
+                            </p>
+
+                            <div class="capability">
+                                <strong>Process Simulation</strong>
+                                <span>Aspen HYSYS · Steady-State Modelling · Process Flowsheet Development</span>
+                            </div>
+
+                            <div class="capability">
+                                <strong>Process Engineering</strong>
+                                <span>Material &amp; Energy Balance · Thermodynamics · Equipment Sizing</span>
+                            </div>
+
+                            <div class="capability">
+                                <strong>Process Optimisation</strong>
+                                <span>Pinch Analysis · Exergy Analysis · Energy Efficiency</span>
+                            </div>
+
+                            <div class="capability">
+                                <strong>Engineering Applications</strong>
+                                <span>LNG Liquefaction · Natural Gas Processing · CO₂ Recovery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="leadership">
+        <div class="container">
+            <div class="section-head reveal">
+                <div class="kicker">07 / Beyond Engineering</div>
+                <h2 class="section-title">Leadership, Activities &amp; Contact</h2></div>
+            <div class="grid leadership-grid">
+                <article class="card reveal">
+                    <div class="label">Student Life &amp; Volunteerism</div>
+                    <div class="activity"><h3>SUDI Narathiwat 5.0 | Sponsorship &amp; Community Engagement</h3>
+                        <p>Participated in a community engagement project at Princess of Naradhiwas University,
+                            Thailand. Supported English teaching, engineering idea exchange and fundraising
+                            activities.</p></div>
+                    <div class="activity"><h3>Malaysian Territorial Army Regiment (Askar Wataniah)</h3>
+                        <p>Completed one-month training and served as a private. Led a platoon of 20 members during
+                            activities, developing teamwork, discipline, leadership and adaptability.</p></div>
+                    <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:20px">
+                        <div class="image-slot">
+                            <img src="source/Sudi_1.jpeg">
+                            <!-- IMAGE PLACEHOLDER: <img src="images/community.jpg" alt="Community project"> -->
+<!--                            <div class="placeholder">COMMUNITY PROJECT PHOTO</div>-->
+                        </div>
+                        <div class="image-slot">
+                            <img src="source/Wataniah_1.jpeg">
+                            <!-- IMAGE PLACEHOLDER: <img src="images/team.jpg" alt="Team activity"> -->
+<!--                            <div class="placeholder">TEAM / ACTIVITY PHOTO</div>-->
+                        </div>
+                    </div>
+                </article>
+                <aside class="card contact-card reveal" id="contact">
+                    <div class="label">Let's Connect</div>
+                    <h3>Iqbal Danial Ngah</h3>
+                    <div class="contact-row"><small>Email</small><a href="mailto:iqbaldngah@outlook.com">iqbaldngah@outlook.com</a>
+                    </div>
+                    <div class="contact-row"><small>Phone</small><a href="tel:+60194535969">+60 19-453 5969</a></div>
+                    <div class="contact-row"><small>LinkedIn</small><a href="https://www.linkedin.com/in/iqbaldngah"
+                                                                       target="_blank" rel="noopener">linkedin.com/in/iqbaldngah
+                        ↗</a></div>
+                    <div class="image-slot contact-photo" style="background: #F2F2F2;">
+                        <img src="source/QR_1.png">
+                        <!-- IMAGE PLACEHOLDER: <img src="images/qr-code.png" alt="LinkedIn QR code"> -->
+<!--                        <div class="placeholder">OPTIONAL QR CODE / PROFILE PHOTO</div>-->
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container footer-inner"><span>© <span id="year"></span> Iqbal Danial Ngah · Professional Engineering Portfolio</span><span>Built with a focus on engineering, safety &amp; continuous improvement.</span>
+    </div>
+</footer>
+<button class="back-top" aria-label="Back to top">↑</button>
+<script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuButton.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.textContent = isOpen ? '×' : '☰';
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            menuButton.setAttribute('aria-expanded', 'false');
+            menuButton.textContent = '☰';
+        });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {threshold: .12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const backTop = document.querySelector('.back-top');
+    window.addEventListener('scroll', () => {
+        backTop.classList.toggle('show', window.scrollY > 500);
+    }, {passive: true});
+    backTop.addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                document.querySelectorAll('.nav-links a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${entry.target.id}`));
+            }
+        });
+    }, {rootMargin: '-35% 0px -55% 0px'});
+    sections.forEach(section => sectionObserver.observe(section));
+
+
+    // CERTIFICATION-SPECIFIC CONTENT
+
+    const certificationData = {
+
+        hysys: `
+        <div class="capability-content">
+            <div class="capability-tag">Process Engineering</div>
+
+            <p class="capability-intro">
+                Demonstrates proficiency in process simulation,
+                modelling and engineering analysis through Aspen HYSYS.
+            </p>
+
+            <div class="capability">
+                <strong>Process Simulation</strong>
+                <span>Aspen HYSYS · Steady-State Modelling · Process Flowsheet Development</span>
+            </div>
+
+            <div class="capability">
+                <strong>Process Engineering</strong>
+                <span>Material & Energy Balance · Thermodynamics · Equipment Sizing</span>
+            </div>
+
+            <div class="capability">
+                <strong>Process Optimisation</strong>
+                <span>Pinch Analysis · Exergy Analysis · Energy Efficiency</span>
+            </div>
+
+            <div class="capability">
+                <strong>Engineering Applications</strong>
+                <span>LNG Liquefaction · Natural Gas Processing · CO₂ Recovery</span>
+            </div>
+        </div>
+    `,
+
+        powerbi: `
+        <div class="capability-content">
+            <div class="capability-tag">Data Analytics & Visualisation</div>
+
+            <p class="capability-intro">
+                Applies data analytics and visualisation to transform
+                operational data into actionable engineering insights.
+            </p>
+
+            <div class="capability">
+                <strong>Business Intelligence</strong>
+                <span>Power BI · Interactive Dashboards · KPI Monitoring</span>
+            </div>
+
+            <div class="capability">
+                <strong>Data Transformation</strong>
+                <span>Power Query · Data Cleaning · Data Modelling</span>
+            </div>
+
+            <div class="capability">
+                <strong>Data Analysis</strong>
+                <span>DAX · Trend Analysis · Performance Reporting</span>
+            </div>
+
+            <div class="capability">
+                <strong>Engineering Applications</strong>
+                <span>Production Monitoring · Maintenance Tracking · Operational Performance Analysis</span>
+            </div>
+        </div>
+    `,
+
+        aws: `
+        <div class="capability-content">
+            <div class="capability-tag">Machine Learning & Cloud</div>
+
+            <p class="capability-intro">
+                Combines machine learning concepts and cloud technologies
+                to support data-driven engineering applications.
+            </p>
+
+            <div class="capability">
+                <strong>Machine Learning</strong>
+                <span>Model Development · Predictive Analytics · Model Evaluation</span>
+            </div>
+
+            <div class="capability">
+                <strong>Cloud Computing</strong>
+                <span>AWS · Cloud-Based Applications · Data Infrastructure</span>
+            </div>
+
+            <div class="capability">
+                <strong>Programming & Data</strong>
+                <span>Python · Data Processing · Model Deployment</span>
+            </div>
+
+            <div class="capability">
+                <strong>Engineering Applications</strong>
+                <span>Predictive Maintenance · Anomaly Detection · Equipment Performance Monitoring</span>
+            </div>
+        </div>
+    `,
+
+        bem: `
+        <div class="capability-content">
+            <div class="capability-tag">Professional Engineering</div>
+
+            <p class="capability-intro">
+                Recognised as a Graduate Engineer registered
+                with the Board of Engineers Malaysia.
+            </p>
+
+            <div class="capability">
+                <strong>Engineering Foundation</strong>
+                <span>Chemical Engineering · Engineering Principles · Technical Analysis</span>
+            </div>
+
+            <div class="capability">
+                <strong>Engineering Practice</strong>
+                <span>Technical Documentation · Engineering Coordination · Problem Solving</span>
+            </div>
+
+            <div class="capability">
+                <strong>Industry Exposure</strong>
+                <span>Oil & Gas · Petrochemical · Industrial Safety</span>
+            </div>
+
+            <div class="capability">
+                <strong>Professional Development</strong>
+                <span>Engineering Ethics · Continuous Learning · Professional Competency</span>
+            </div>
+        </div>
+    `,
+
+        sixsigma: `
+        <div class="capability-content">
+            <div class="capability-tag">Process Improvement</div>
+
+            <p class="capability-intro">
+                Applies structured problem-solving and continuous
+                improvement methodologies to improve process efficiency.
+            </p>
+
+            <div class="capability">
+                <strong>Lean Methodology</strong>
+                <span>Waste Reduction · Process Efficiency · Workflow Improvement</span>
+            </div>
+
+            <div class="capability">
+                <strong>Six Sigma</strong>
+                <span>DMAIC · Root Cause Analysis · Process Variation</span>
+            </div>
+
+            <div class="capability">
+                <strong>Quality Management</strong>
+                <span>Process Monitoring · Standardisation · Continuous Improvement</span>
+            </div>
+
+            <div class="capability">
+                <strong>Problem Solving</strong>
+                <span>Data-Driven Decisions · Corrective Actions · Performance Improvement</span>
+            </div>
+        </div>
+    `
+
+    };
+
+
+    // HOVER INTERACTION
+
+    const certItems = document.querySelectorAll('.cert-item');
+    const capabilityDisplay = document.getElementById('capability-display');
+
+    function showCapability(cert) {
+
+        certItems.forEach(item => {
+            item.classList.toggle(
+                'active',
+                item.dataset.cert === cert
+            );
+        });
+
+        capabilityDisplay.innerHTML = certificationData[cert];
+
+    }
+
+    // Hover over each certification
+
+    certItems.forEach(item => {
+
+        item.addEventListener('mouseenter', () => {
+            showCapability(item.dataset.cert);
+        });
+
+        // Keyboard accessibility
+        item.addEventListener('focus', () => {
+            showCapability(item.dataset.cert);
+        });
+
+    });
+
+
+</script>
+</body>
+</html>
